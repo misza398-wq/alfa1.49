@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekordy · Reymi Studio</title>
+    <style>
+        body {
+            background: #0a0f0a;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 16px;
+        }
+        .container {
+            max-width: 480px;
+            width: 100%;
+            background: #1a1f1a;
+            border: 6px solid #2e2e2e;
+            border-radius: 30px;
+            padding: 24px 16px;
+        }
+        h1 {
+            font-size: 2rem;
+            color: #ffffff;
+            text-shadow: 2px 2px 0 #2e2e2e;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .career-list {
+            margin: 20px 0;
+        }
+        .career-item {
+            background: #2a3a2a;
+            border-radius: 16px;
+            padding: 12px;
+            margin: 8px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #4a4a4a;
+        }
+        .career-index {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #c0c0c0;
+        }
+        .career-record {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+        .career-bonus {
+            font-size: 0.9rem;
+            color: #a0a0a0;
+        }
+        .back-btn {
+            display: block;
+            background: #3a4a3a;
+            border: 2px solid #6a6a6a;
+            border-radius: 60px;
+            padding: 14px;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #f0f0f0;
+            text-decoration: none;
+            text-align: center;
+            box-shadow: 0 6px 0 #1f2a1f;
+            transition: 0.07s;
+        }
+        .back-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 2px 0 #1f2a1f;
+        }
+        .empty {
+            text-align: center;
+            color: #a0a0a0;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app">
+        <h1 id="title">Rekordy</h1>
+        <div id="career-list" class="career-list"></div>
+        <a href="index.html" class="back-btn">🔙 Powrót</a>
+    </div>
+
+    <script>
+        // Pobierz nazwę konkurencji z parametru URL
+        const params = new URLSearchParams(window.location.search);
+        const discipline = params.get('discipline') || 'Skok w dal';
+        document.getElementById('title').innerText = discipline;
+
+        const storageKey = discipline + 'History';
+        const history = JSON.parse(localStorage.getItem(storageKey)) || [];
+
+        const listDiv = document.getElementById('career-list');
+        if (history.length === 0) {
+            listDiv.innerHTML = '<div class="empty">Brak zapisanych karier</div>';
+        } else {
+            let html = '';
+            history.forEach((item, index) => {
+                html += `
+                    <div class="career-item">
+                        <span class="career-index">Kariera ${index + 1}</span>
+                        <span class="career-record">${item.record.toFixed(2)} m</span>
+                        <span class="career-bonus">🏅 ${item.medalBonus} pkt</span>
+                    </div>
+                `;
+            });
+            listDiv.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

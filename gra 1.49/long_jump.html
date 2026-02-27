@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>📱 Skok w dal mężczyzn · Reymi Studio</title>
+    <link rel="stylesheet" href="assets/css/common.css">
+</head>
+<body>
+<div id="game-container">
+    <!-- START -->
+    <div id="start-screen" class="screen active">
+        <h1>SKOK W DAL MĘŻCZYZN</h1>
+    </div>
+
+    <!-- Tworzenie zawodnika / wybór nicku -->
+    <div id="create-screen" class="screen">
+        <h2>🆕 NOWY ZAWODNIK</h2>
+        <div class="panel">
+            <div class="row"><label>Twój nick:</label> <input type="text" id="player-nick" value="Skoczek" maxlength="20" style="flex:2; padding:8px; background:#2a3a2a; color:white; border:1px solid #6a6a6a;"></div>
+            <div class="row"><label>Imię:</label> <input type="text" id="first-name" value="Michał" maxlength="12" style="flex:2; padding:8px; background:#2a3a2a; color:white; border:1px solid #6a6a6a;"></div>
+            <div class="row"><label>Nazwisko:</label> <input type="text" id="last-name" value="Kowalski" maxlength="16" style="flex:2; padding:8px; background:#2a3a2a; color:white; border:1px solid #6a6a6a;"></div>
+            <h3>Rozdaj <span id="points-total">0</span> pkt (w tym bonusy):</h3>
+            <div class="stats-grid">
+                <div class="stat-box">⚡ Szybkość <br> <span id="spd-val" class="value">1</span></div>
+                <div class="stat-box">💪 Siła <br> <span id="str-val" class="value">1</span></div>
+                <div class="stat-box">📐 Technika <br> <span id="tec-val" class="value">1</span></div>
+            </div>
+            <div>Pozostało: <span id="points-left">0</span></div>
+            <div class="menu-row">
+                <button class="button-small" id="add-spd">+ Szybkość</button>
+                <button class="button-small" id="add-str">+ Siła</button>
+                <button class="button-small" id="add-tec">+ Technika</button>
+            </div>
+            <button id="finish-create" style="margin-top:15px;">🔁 Rozpocznij karierę</button>
+        </div>
+    </div>
+
+    <!-- Menu główne -->
+    <div id="main-menu" class="screen">
+        <div class="player-badge" id="player-name-display">Michał Kowalski · 20</div>
+        <div class="panel">
+            <div class="row">💰 <span id="money-display">1000</span> </div>
+            <div class="row">🏅 rekord: <span id="record-display">0.00</span> m</div>
+            <div class="row">📊 stat: ⚡<span id="stat-spd">0.0</span> 💪<span id="stat-str">0.0</span> 📐<span id="stat-tec">0.0</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="fatigue-bar" style="width:0%"></div></div>
+            <div class="small-text">😴 zmęczenie <span id="fatigue-value">0</span>%</div>
+        </div>
+        <div class="menu-row">
+            <button class="button-small" data-view="training">🏋️ Trening</button>
+            <button class="button-small" data-view="center">🏫 Centrum</button>
+            <button class="button-small" data-view="club">🏟️ Klub</button>
+            <button class="button-small" data-view="records">📜 Rekordy</button>
+            <button class="button-small" data-view="achievements">🏅 Osiągnięcia</button>
+        </div>
+        <div class="panel">
+            <div>📅 <span id="season-phase">Przygotowawczy</span> · <span id="phase-actions">4T/2O</span></div>
+            <div>🏕️ bonus: <span id="camp-bonus">brak</span> 
+                <span class="camp-counter" id="camp-count">Prep:4/4 Comp:0/2</span>
+            </div>
+            <button id="next-phase-btn" style="width:100%">➡️ Kolejna faza sezonu</button>
+        </div>
+        <div class="panel" style="margin-top:5px; display: flex; gap: 5px;">
+            <button id="share-stats-btn" class="button-small" style="flex: 2;">📤 Udostępnij</button>
+            <button id="reset-game-btn" class="button-small" style="flex: 1; background: #6a3a3a;">🔄 Nowa gra</button>
+            <button id="back-to-choose" class="button-small" style="flex: 1; background: #3a3a6a;">🔙 Wybierz konkurencję</button>
+        </div>
+    </div>
+
+    <!-- Trening z superkompensacją -->
+    <div id="training-screen" class="screen">
+        <h2>🏋️ TRENING</h2>
+        <div class="panel">
+            <div class="energy-bar">⚡ Energia: <span id="energy-left">100</span>% (max: <span id="max-energy">100</span>%)</div>
+            <div class="slider-container">
+                <label>⚡ Szybkość <span id="train-spd">34</span>%</label>
+                <input type="range" id="range-spd" min="0" max="100" value="34" step="1">
+                <label>💪 Siła <span id="train-str">33</span>%</label>
+                <input type="range" id="range-str" min="0" max="100" value="33" step="1">
+                <label>📐 Technika <span id="train-tec">33</span>%</label>
+                <input type="range" id="range-tec" min="0" max="100" value="33" step="1">
+                <div>Suma: <span id="train-sum">100</span>% (max <span id="max-sum">100</span>%)</div>
+                <div id="injury-risk" style="color: #ffaa66;"></div>
+            </div>
+
+            <div class="profile-buttons">
+                <button id="save-profile1" class="button-small">💾 Zapisz Profil 1</button>
+                <button id="save-profile2" class="button-small">💾 Zapisz Profil 2</button>
+                <button id="save-profile3" class="button-small">💾 Zapisz Profil 3</button>
+            </div>
+            <div class="profile-buttons">
+                <button id="load-profile1" class="button-small">📂 Profil 1</button>
+                <button id="load-profile2" class="button-small">📂 Profil 2</button>
+                <button id="load-profile3" class="button-small">📂 Profil 3</button>
+            </div>
+
+            <button id="do-training" style="margin:10px 0">⚡ Wykonaj trening</button>
+            <button id="camp-train-btn" style="background: #9e5e1a;">🏕️ Użyj obozu treningowego (zostało: <span id="prep-camp-left">4</span>)</button>
+            <button id="back-to-menu" class="button-small">🔙 Powrót</button>
+        </div>
+    </div>
+
+    <!-- Centrum szkoleniowe (z superkompensacją) -->
+    <div id="center-screen" class="screen">
+        <h2>🏫 Centrum szkoleniowe</h2>
+        <div class="panel">
+            <div>💰 <span id="center-money">1000</span> </div>
+            <div class="row">⚡ szybkość lvl <span id="lvl-spd">1</span> (koszt: <span id="cost-spd">100</span>)</div>
+            <button id="buy-spd" class="button-small">⚡ +1% treningu</button>
+            <div class="row">💪 siła lvl <span id="lvl-str">1</span> (koszt: <span id="cost-str">100</span>)</div>
+            <button id="buy-str" class="button-small">💪 +1% treningu</button>
+            <div class="row">📐 technika lvl <span id="lvl-tec">1</span> (koszt: <span id="cost-tec">100</span>)</div>
+            <button id="buy-tec" class="button-small">📐 +1% treningu</button>
+
+            <div id="versatile-row" style="display:none; margin-top:15px; border-top:2px solid #4a4a4a; padding-top:10px;">
+                <div class="row">🏋️ wszechstronny lvl <span id="lvl-vers">1</span> (koszt: <span id="cost-vers">500</span>)</div>
+                <button id="buy-vers" class="button-small">🔰 +1% do wszystkich treningów</button>
+            </div>
+
+            <div id="efficiency-row" style="display:none; margin-top:15px; border-top:2px solid #4a4a4a; padding-top:10px;">
+                <div class="row">📉 skuteczność lvl <span id="lvl-eff">1</span> (koszt: <span id="cost-eff">1000</span>)</div>
+                <button id="buy-eff" class="button-small">⚡ obniża koszt innych umiejętności</button>
+            </div>
+
+            <div id="supercomp-row" style="display:none; margin-top:15px; border-top:2px solid #4a4a4a; padding-top:10px;">
+                <div class="row">⚡ superkompensacja lvl <span id="lvl-super">1</span> (koszt: <span id="cost-super">5000</span>)</div>
+                <button id="buy-super" class="button-small">💪 +1% max energii (ryzyko kontuzji)</button>
+            </div>
+
+            <div id="specialization-row" style="display:none; margin-top:15px; border-top:2px solid #4a4a4a; padding-top:10px;">
+                <div class="row">🔬 specjalizacja lvl <span id="lvl-spec">1</span> (koszt: <span id="cost-spec">5000</span>)</div>
+                <button id="buy-spec" class="button-small">📈 +0.2% do wyniku w zawodach</button>
+            </div>
+
+            <button id="back-menu" style="margin-top:15px;">🔙 Powrót</button>
+        </div>
+    </div>
+
+    <!-- Klub sportowy -->
+    <div id="club-screen" class="screen">
+        <h2>🏟️ Klub sportowy</h2>
+        <div class="panel">
+            <div>💰 <span id="club-money">1000</span> </div>
+            <div class="row">🏢 Siedziba lvl <span id="club-lvl">1</span> (dochód 1000/sezon)</div>
+            <button id="upgrade-hq">🏢 Ulepsz (koszt: <span id="hq-cost">1000</span>)</button>
+            <div class="row">🏟️ Stadion lvl <span id="stadium-lvl">1</span> (+1% do nagród/poziom)</div>
+            <button id="upgrade-stadium">🏟️ Ulepsz (koszt: <span id="stadium-cost">1000</span>)</button>
+            <div class="row">💆 Odnowa lvl <span id="regen-lvl">1</span> (-1% zmęczenia z treningu)</div>
+            <button id="upgrade-regen">💆 Ulepsz (koszt: <span id="regen-cost">1000</span>)</button>
+            
+            <div class="row">🕵️ Skaut lvl <span id="scout-lvl">1</span> (+1 pkt startowy)</div>
+            <button id="upgrade-scout">🕵️ Ulepsz (koszt: <span id="scout-cost">100</span>)</button>
+
+            <div class="row">🏨 Hotel lvl <span id="hotel-lvl">1</span> (+10% do obozów)</div>
+            <button id="upgrade-hotel">🏨 Ulepsz (koszt: <span id="hotel-cost">10000</span>)</button>
+
+            <button id="back-menu-club">🔙 Powrót</button>
+        </div>
+    </div>
+
+    <!-- Rekordy -->
+    <div id="records-screen" class="screen">
+        <h2>📜 Rekordy i Medale</h2>
+        <div class="panel">
+            <div>🇵🇱 MP: <span id="mp-ach">brak</span></div>
+            <div>🇪🇺 ME: <span id="eu-ach">brak</span></div>
+            <div>🌍 MŚ: <span id="world-ach">brak</span></div>
+            <div>🥇 IO: <span id="olympic-ach">brak</span></div>
+            <div>📋 Liga: <span id="league-display">5</span></div>
+            <div style="margin-top:15px;">🏅 Medale:</div>
+            <div class="medal-grid">
+                <div class="medal-category">🇵🇱 MP<br>🥇<span id="mp-gold">0</span> 🥈<span id="mp-silver">0</span> 🥉<span id="mp-bronze">0</span></div>
+                <div class="medal-category">🇪🇺 ME<br>🥇<span id="eu-gold">0</span> 🥈<span id="eu-silver">0</span> 🥉<span id="eu-bronze">0</span></div>
+                <div class="medal-category">🌍 MŚ<br>🥇<span id="wc-gold">0</span> 🥈<span id="wc-silver">0</span> 🥉<span id="wc-bronze">0</span></div>
+                <div class="medal-category">🥇 IO<br>🥇<span id="io-gold">0</span> 🥈<span id="io-silver">0</span> 🥉<span id="io-bronze">0</span></div>
+            </div>
+            <div style="margin-top:10px;">✨ Bonus punktowy: <span id="achievement-bonus">0</span></div>
+            <button id="back-menu-records">🔙 Powrót</button>
+        </div>
+    </div>
+
+    <!-- Osiągnięcia -->
+    <div id="achievements-screen" class="screen">
+        <h2>🏅 Osiągnięcia</h2>
+        <div class="panel">
+            <div style="text-align:center; margin-bottom:10px;">Punkty Chwały: <span id="glory-points">0</span></div>
+            <div id="achievements-list" style="max-height:200px; overflow-y:auto;"></div>
+            <button id="show-bonuses-btn" class="button-small" style="margin: 10px 0;">✨ Przejdź do bonusów</button>
+            <button id="back-menu-achievements">🔙 Powrót</button>
+        </div>
+    </div>
+
+    <!-- Bonusy permanentne -->
+    <div id="bonuses-screen" class="screen">
+        <h2>✨ Bonusy permanentne</h2>
+        <div class="panel">
+            <div style="text-align:center; margin-bottom:10px;">Punkty Chwały: <span id="bonus-glory-points">0</span></div>
+            <div id="bonuses-list" style="max-height:300px; overflow-y:auto;"></div>
+            <button id="back-to-achievements">🔙 Powrót do osiągnięć</button>
+        </div>
+    </div>
+
+    <!-- Zawody ligowe (z wiatrem) -->
+    <div id="competition-screen" class="screen">
+        <h2>🏆 ZAWODY LIGOWE</h2>
+        <div id="comp-details" class="panel"></div>
+        <div style="display: flex; gap: 8px;">
+            <button id="simulate-competition" style="flex:2;">▶️ Rozegraj</button>
+            <button id="camp-meet-btn" style="flex:1; background: #9e5e1a;">🏕️ Obozów: <span id="comp-camp-left">5</span></button>
+        </div>
+        <div id="comp-result" class="panel" style="margin-top:8px;"></div>
+        <div id="wind-info-comp" class="small-text" style="margin-top:5px;"></div>
+        <button id="back-from-comp">🔙 Koniec</button>
+    </div>
+
+    <!-- Mistrzostwa (z flagami i nazwiskami) -->
+    <div id="championship-screen" class="screen">
+        <h2 id="champ-title">🏆 MISTRZOSTWA</h2>
+        <div id="champ-list" class="panel" style="max-height:200px; overflow-y:auto;"></div>
+        <div class="panel" id="champ-controls">
+            <div>Runda: <span id="champ-round">eliminacje</span> · Skok <span id="champ-attempt-nr">1</span>/3</div>
+            <div>🌬️ Wiatr: <span id="wind-info">0.0 m/s</span></div>
+            <button id="champ-jump-btn">🦵 Wykonaj kolejkę skoków</button>
+            <div id="champ-last-jump"></div>
+        </div>
+        <button id="back-from-champ">🔙 Przerwij</button>
+    </div>
+</div>
+
+<script type="module">
+    import { Game } from './assets/js/common/game.js';
+    import { longJumpConfig } from './assets/js/disciplines/longJump.js';
+
+    window.game = new Game(longJumpConfig);
+
+    if (!window.game.loadGame()) {
+        // Brak zapisu – po 2 sekundach pokaż ekran tworzenia
+        setTimeout(() => {
+            window.game.showScreen('create-screen');
+        }, 2000);
+    } else {
+        window.game.updateUI();
+        window.game.showScreen('main-menu');
+    }
+
+    // Ustawienie punktów startowych w creationState
+    window.game.creationState.points = window.game.getStartPoints();
+    document.getElementById('points-total').innerText = window.game.creationState.points;
+    document.getElementById('points-left').innerText = window.game.creationState.points;
+    document.getElementById('spd-val').innerText = window.game.creationState.spd;
+    document.getElementById('str-val').innerText = window.game.creationState.str;
+    document.getElementById('tec-val').innerText = window.game.creationState.tec;
+</script>
+</body>
+</html>
